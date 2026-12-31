@@ -17,18 +17,15 @@ class Solution {
     
     public boolean isSubtree(TreeNode root, TreeNode subRoot) {
         Queue<TreeNode> q = new LinkedList<>();
-        List<TreeNode> list = new LinkedList<>();
         if(root==null && subRoot ==null) return true;
         if(root==null|| subRoot==null) return false;
         q.add(root);
+        boolean a=false;
         while(!q.isEmpty()){
             TreeNode temp = q.poll();
             if(temp.left!=null) q.add(temp.left);
             if(temp.right!=null) q.add(temp.right);
-            if(temp.val==subRoot.val) list.add(temp);
-        }
-        for(int i=0;i<list.size();i++){
-            boolean a=same(list.get(i),subRoot);
+            if(temp.val==subRoot.val)  a=same(temp,subRoot);
             if(a==true) return true;
         }
         return false;
