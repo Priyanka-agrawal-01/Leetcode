@@ -25,7 +25,7 @@ class Solution {
             TreeNode temp = q.poll();
             if(temp.left!=null) q.add(temp.left);
             if(temp.right!=null) q.add(temp.right);
-            list.add(temp);
+            if(temp.val==subRoot.val) list.add(temp);
         }
         for(int i=0;i<list.size();i++){
             boolean a=same(list.get(i),subRoot);
